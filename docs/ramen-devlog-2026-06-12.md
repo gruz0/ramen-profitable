@@ -19,7 +19,7 @@ It's a free browser game where you build a startup one week at a time — ship, 
 
 As of today it has a Daily Challenge: one shared run per day, same seed for everyone. If your week 31 server fire felt personal — it wasn't. Everyone got it.
 
-alexkadyrov.com/games/ramen
+gruz0.github.io/ramen-profitable/
 
 > Screenshot: the daily card on the start screen, or the splash hero.
 
@@ -66,10 +66,10 @@ Fixed two real bugs: the page died completely if your browser blocks storage (Sa
 
 ### Post 6 (217 chars)
 
-There's a public changelog now, written for players, not commit logs — every change lands there the day it ships: alexkadyrov.com/games/ramen/changelog
+There's a public changelog now, written for players, not commit logs — every change lands there the day it ships: gruz0.github.io/ramen-profitable/changelog/
 
 Today's daily is live. One attempt.
 
-alexkadyrov.com/games/ramen
+gruz0.github.io/ramen-profitable/
 
 > Screenshot: the changelog page.

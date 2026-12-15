@@ -32,7 +32,7 @@ import {
   START,
   sparkline,
 } from '../lib/engine'
-import { AUTHOR_URL, CHANGELOG_HREF, GUIDE_HREF, REPOSITORY_URL, SHARE_URL } from '../lib/site'
+import { AUTHOR_URL, CHANGELOG_HREF, GUIDE_HREF, REPOSITORY_URL, SAY42_URL, SHARE_URL } from '../lib/site'
 
 // ───────────────────────── design tokens ─────────────────────────
 const C = {
@@ -1255,6 +1255,21 @@ export default function RamenProfitable() {
           >
             Source on GitHub
           </a>
+          <div style={{ marginTop: 6 }}>
+            Also by Alex:{' '}
+            <a
+              href={SAY42_URL}
+              style={{
+                color: C.ink,
+                fontWeight: 700,
+                textDecoration: 'none',
+                borderBottom: `1.5px solid ${C.ink}`,
+              }}
+            >
+              Say42
+            </a>
+            , post on social media every day, even when your week gets busy.
+          </div>
         </div>
       </>,
     )

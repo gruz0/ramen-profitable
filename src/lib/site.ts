@@ -7,3 +7,4 @@ export const REPOSITORY_URL = 'https://github.com/gruz0/ramen-profitable'
 export const GAME_HREF = import.meta.env.BASE_URL
 export const CHANGELOG_HREF = `${import.meta.env.BASE_URL}changelog/`
 export const GUIDE_HREF = `${import.meta.env.BASE_URL}iddqd/`
+export const SAY42_URL = 'https://say42.com/?utm_source=ramen-profitable&utm_medium=footer'

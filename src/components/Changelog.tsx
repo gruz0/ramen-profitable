@@ -1,5 +1,5 @@
 import type React from 'react'
-import { AUTHOR_URL, GAME_HREF } from '../lib/site'
+import { AUTHOR_URL, GAME_HREF, SAY42_URL } from '../lib/site'
 
 // Hand-written, player-facing notes — one card per day we shipped something.
 // Add new days to the TOP. Keep the voice of the game: honest, a little
@@ -234,6 +234,8 @@ export default function Changelog() {
           </a>
           <div className="cl-footer-note">
             Built by <a href={AUTHOR_URL}>Alex Kadyrov</a> — new entries land here the day they ship.
+            <br />
+            Also by Alex: <a href={SAY42_URL}>Say42</a>, post on social media every day, even when your week gets busy.
           </div>
         </div>
       </div>
