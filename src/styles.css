@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Archivo Black';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/archivo-black.ttf') format('truetype');
+}
+
+/* The game's own background, so a margin collapsing out of the page wrapper never shows white. */
+html {
+  background: #fff8ee;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
