@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useState } from 'react'
-import { AUTHOR_URL, GAME_HREF } from '../lib/site'
+import { AUTHOR_URL, GAME_HREF, SAY42_URL } from '../lib/site'
 
 // Numbers in this guide are claims about the live game. After ANY retune in
 // engine.ts, re-verify them against scripts/ramen-sim.mjs (see TODO.md).
@@ -817,6 +817,8 @@ export default function StrategyGuide() {
           </a>
           <div className="sg-footer-note">
             Built by <a href={AUTHOR_URL}>Alex Kadyrov</a> — the guide is honest; the dice are not.
+            <br />
+            Also by Alex: <a href={SAY42_URL}>Say42</a>, post on social media every day, even when your week gets busy.
           </div>
         </div>
       </div>

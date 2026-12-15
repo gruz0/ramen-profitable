@@ -2,7 +2,6 @@
 
 > A browser game about building a startup, live at
 > [gruz0.github.io/ramen-profitable](https://gruz0.github.io/ramen-profitable/).
-> It used to live at alexkadyrov.com/games/ramen and moved to its own repo.
 >
 > This README is the source of truth for the **concept, the why, and the
 > non-goals**. The living backlog is `TODO.md`; the mechanics truth is
@@ -363,8 +362,11 @@ See `CONTRIBUTING.md` for the scripts, layout and release flow.
 
 ## 10. Author
 
-Built by [Alexander Kadyrov](https://alexkadyrov.com/). The source is on
-[GitHub](https://github.com/gruz0/ramen-profitable).
+I'm [Alexander Kadyrov](https://alexkadyrov.com/), a founding engineer based in Dubai with 20+ years of shipping software. I take a product from the first user conversation to production, without a manager. Ramen Profitable is a game about what they don't teach in YC; the source is on [GitHub](https://github.com/gruz0/ramen-profitable).
+
+**I'm open to founding engineer roles.** I'm looking for an early startup with a problem worth solving, where I own a part of the product end to end. If that's you, [email me](mailto:hi@alexkadyrov.com?subject=Founding%20engineer%20role) or message me on [LinkedIn](https://www.linkedin.com/in/alexanderkadyrov/). In the meantime I take on short projects: [book a call](https://cal.com/alexkadyrov/startups).
+
+I'm also building [Say42](https://say42.com/?utm_source=ramen-profitable&utm_medium=readme), which helps you post on social media every day, even when your week gets busy.
 
 ---
 

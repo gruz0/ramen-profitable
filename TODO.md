@@ -78,37 +78,33 @@ Automatic events:
       outcome:null at start, result at end — refresh mid-run = attempt spent).
       Every 3rd daily is a VC "hard mode day" (`dailyModeId`).
 - [x] Run card: `📅 Daily #1 · ✅ week 44` line + "Beat my run →
-      alexkadyrov.com/games/ramen?seed=DAILY-1" replaces "Think you can do
+      gruz0.github.io/ramen-profitable/?seed=DAILY-1" replaces "Think you can do
       better?" on daily/seeded runs.
 - [x] Replayable seed codes: `?seed=DAILY-142` shows a 🎲 CHALLENGE RUN card
       (lock-free, doesn't touch the daily attempt; today's own seed routes to
       the daily card unless already played). Only DAILY-n codes exist — free
       runs are unseeded — so mode is derived via `dailyModeId`.
-- [x] GA4: run_started/run_ended carry `daily`, `daily_number`, `seed`;
-      run_card_copied carries `daily` — daily vs free-play retention is
-      directly comparable.
+- [x] Analytics: `run_started`, `run_ended` and `run_card_copied` are
+      fixed Umami events with no properties, so daily and free-play runs
+      are counted together (see Priority 0).
 - No retune needed: engine mechanics untouched (additions only), so grades
   and the iddqd guide stay valid.
 - Launch metric (from Priority 0): runs-per-user/day + card copies, before
   vs after.
 
-## Priority 0 — GA4 instrumentation ✅ DONE (2026-06-12)
+## Priority 0 — Analytics ✅ DONE (2026-06-12)
 
-> Historical: these were GA4 events on alexkadyrov.com. In this repo the game sends four fixed,
-> property-free Umami events (`run_started`, `run_ended`, `run_card_copied`,
-> `achievement_unlocked`) from `src/analytics.ts`; the parameters below no longer leave the browser.
+Baseline measurement before shipping retention features. The game sends four
+fixed Umami events with no properties, from `src/analytics.ts`, so nothing
+about a run (mode, outcome, week, MRR, seed) leaves the browser:
 
-Baseline measurement before shipping retention features. Events (via
-`trackEvent` in `src/lib/analytics/track-event.ts`, names in
-`src/lib/analytics/events.ts`):
-
-- [x] `ramen_run_started` — { mode }
-- [x] `ramen_run_ended` — { mode, outcome: won|acquired|cash|board, week, mrr, grade (wins only) }
-- [x] `ramen_run_card_copied` — { mode, outcome } (the share signal)
-- [x] `ramen_achievement_unlocked` — { achievement, mode }
-- Return visits + iddqd guide reach: use plain GA4 page views on
-  /games/ramen and /games/ramen/iddqd — no custom event needed
-- Daily-mode launch metric: runs-per-user/day + run_card copies before vs after
+- [x] `run_started`
+- [x] `run_ended`
+- [x] `run_card_copied` (the share signal)
+- [x] `achievement_unlocked`
+- Return visits + iddqd guide reach: use plain page views on
+  `/ramen-profitable/` and `/ramen-profitable/iddqd/` — no custom event needed
+- Daily-mode launch metric: runs and run_card copies per day, before vs after
 
 ## Priority 6 — 2026-06-12 ideation batch
 
@@ -134,15 +130,12 @@ Bigger:
       "Your virtual startup died. Your real one doesn't have to…" — linking
       to the booking page. Must stay a quiet one-liner, not a banner: the
       game's charm is the share engine, don't sell against it. Track with a
-      `ramen_consultant_cta_clicked` GA4 event.
-- [x] `/games/ramen/changelog` ✅ DONE (2026-06-12) — public, indexable,
+      fixed `consultant_cta_clicked` Umami event (no properties).
+- [x] Changelog page (`/changelog/`) ✅ DONE (2026-06-12) — public,
       iddqd-styled page. Entries are HAND-WRITTEN (not read from this file)
-      in `changelog/Changelog.tsx` (`CHANGELOG` array, newest first,
+      in `src/components/Changelog.tsx` (`CHANGELOG` array, newest first,
       player-facing voice). DISCIPLINE: every time we ship a game change, add
-      a day entry there + bump the changelog lastModified in
-      `src/app/sitemap.ts`. Linked from the splash footer (next to the
-      copyright). Also added /games/ramen + changelog to sitemap.xml and a
-      Games section to /llms.txt — both were missing entirely.
+      a day entry there. Linked from the splash footer.
 
 ## Priority 7 — Game-design ideation (2026-06-12, from Level Up! / The Art of Game Design / id Software)
 
