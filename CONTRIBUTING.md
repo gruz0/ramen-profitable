@@ -41,6 +41,14 @@ bun run dev
 | `bun run test` | Run the test suite once |
 | `bun run capture:og` | Recreate `public/og-image.png` (1200×630) from the running game |
 
+## Favicons
+
+`public/favicon.svg` is the source. The `.ico`, the PNG icons and `manifest.webmanifest` next to it are generated from it: do not edit them by hand. After changing the SVG, run this from the `favicon-forge` repo (a sibling of this one) and look at the result:
+
+```bash
+bun run forge <path to this repo>/public/favicon.svg --base '%BASE_URL%'
+```
+
 ## Before submitting a change
 
 ```bash
