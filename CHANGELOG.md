@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/gruz0/ramen-profitable/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* add a favicon that shows what the app does ([#4](https://github.com/gruz0/ramen-profitable/issues/4)) ([49234aa](https://github.com/gruz0/ramen-profitable/commit/49234aaf380b4c0f66634f78defe168fcc5c240b))
+
 ## [1.1.0](https://github.com/gruz0/ramen-profitable/compare/v1.0.0...v1.1.0) (2026-12-15)
 
 
