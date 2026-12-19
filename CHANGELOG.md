@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/gruz0/ramen-profitable/compare/v1.2.0...v1.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* add the Google Search Console verification file ([#7](https://github.com/gruz0/ramen-profitable/issues/7)) ([c4776e5](https://github.com/gruz0/ramen-profitable/commit/c4776e56a3d5739a4c2de29e60396e092e1eeed2))
+
 ## [1.2.0](https://github.com/gruz0/ramen-profitable/compare/v1.1.0...v1.2.0) (2026-12-15)
 
 
