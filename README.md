@@ -269,7 +269,7 @@ const C = {
 }
 ```
 
-Display font: **Archivo Black** (self-hosted from `public/fonts/`, SIL Open Font License).  
+Display font: **Archivo Black** (self-hosted from `public/fonts/`, SIL Open Font License, not covered by this repo's MIT license).  
 Body font: system-ui stack.  
 Mono font: ui-monospace stack (used for numbers and log timestamps).
 
