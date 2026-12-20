@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/gruz0/ramen-profitable/compare/v1.2.1...v1.2.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* make the game readable and usable by keyboard and on narrow phones ([#9](https://github.com/gruz0/ramen-profitable/issues/9)) ([9c2e23e](https://github.com/gruz0/ramen-profitable/commit/9c2e23e90a79bd21dc91a7f114023808b91c9f4b))
+
 ## [1.2.1](https://github.com/gruz0/ramen-profitable/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 
