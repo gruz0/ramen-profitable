@@ -244,14 +244,14 @@ export const ACTIONS: ActionDef[] = [
     icon: '🚀',
     name: 'Launch / Ship update',
     desc: 'Put it in front of people. Converts product + hype into users and MRR. Every ship adds a little tech debt.',
-    cost: '−20 energy · needs product ≥ 15 · +5 debt',
+    cost: '−20 energy · needs product ≥ 15 · +5 tech debt',
   },
   {
     id: 'refactor',
     icon: '🧹',
     name: 'Refactor',
     desc: 'Pay down tech debt before it slows your builds and breaks your servers.',
-    cost: '−15 energy · −25 debt',
+    cost: '−15 energy · −25 tech debt',
   },
   {
     id: 'pivot',
@@ -311,7 +311,7 @@ const EVENTS: GameEvent[] = [
       return {
         users: s.users + newU,
         hype: clamp(s.hype + 20, 0, 100),
-        log: `🔶 You hit the Hacker News front page! +${newU} signups. The comments are 50% praise, 50% "I could build this in a weekend."`,
+        log: `🔶 You hit the Hacker News front page! +${newU} signups. The comments are 50% praise, 50% “I could build this in a weekend.”`,
         k: 'good',
       }
     },
@@ -335,7 +335,7 @@ const EVENTS: GameEvent[] = [
       const lost = Math.max(1, Math.round(s.paying * rnd(rng, 'event-effect', 0.1, 0.2)))
       return {
         paying: s.paying - lost,
-        log: `📉 Churn wave: ${lost} customer${lost > 1 ? 's' : ''} cancelled. One left feedback: "cool but I forgot it existed."`,
+        log: `📉 Churn wave: ${lost} customer${lost > 1 ? 's' : ''} cancelled. One left feedback: “cool but I forgot it existed.”`,
         k: 'bad',
       }
     },
@@ -346,7 +346,7 @@ const EVENTS: GameEvent[] = [
     cond: (s) => s.shippedOnce,
     run: (s) => ({
       hype: clamp(s.hype - 12, 0, 100),
-      log: "😬 A VC-funded competitor launches with your exact tagline. Their landing page is better. Their product isn't.",
+      log: '😬 A VC-funded competitor launches with your exact tagline. Their landing page is better. Their product isn’t.',
       k: 'bad',
     }),
   },
@@ -361,7 +361,7 @@ const EVENTS: GameEvent[] = [
         run: (s) => ({
           cash: s.cash + 2000,
           energy: s.energy - 25,
-          log: "+$2,000 banked. Two weeks of someone else's roadmap.",
+          log: '+$2,000 banked. Two weeks of someone else’s roadmap.',
         }),
       },
       b: {
@@ -379,7 +379,7 @@ const EVENTS: GameEvent[] = [
     cond: () => true,
     run: (s) => ({
       cash: s.cash - 700,
-      log: "💻 Your laptop screen dies. $700 you didn't budget for.",
+      log: '💻 Your laptop screen dies. $700 you didn’t budget for.',
       k: 'bad',
     }),
   },
@@ -389,7 +389,7 @@ const EVENTS: GameEvent[] = [
     cond: (s) => s.users > 10,
     run: (s) => ({
       energy: clamp(s.energy + 15, 0, 100),
-      log: '💌 A user emails: "this saved my week, please never shut down." You read it four times.',
+      log: '💌 A user emails: “this saved my week, please never shut down.” You read it four times.',
       k: 'good',
     }),
   },
@@ -398,13 +398,13 @@ const EVENTS: GameEvent[] = [
     weight: 1,
     cond: (s) => s.week > 8,
     choice: {
-      text: "💒 Your best friend's wedding is this weekend. Flights are $350 and you're behind on everything.",
+      text: '💒 Your best friend’s wedding is this weekend. Flights are $350 and you’re behind on everything.',
       a: {
         label: 'Go ($350) — you need this',
         run: (s) => ({
           cash: s.cash - 350,
           energy: clamp(s.energy + 25, 0, 100),
-          log: "You went. You danced. You remembered you're a person.",
+          log: 'You went. You danced. You remembered you’re a person.',
         }),
       },
       b: {
@@ -423,7 +423,7 @@ const EVENTS: GameEvent[] = [
     cond: (s) => s.energy < 40,
     run: (s) => ({
       energy: clamp(s.energy - 10, 0, 100),
-      log: "🌧️ 1am spiral: everyone on Twitter is doing better than you. (They're not. But it costs energy anyway.)",
+      log: '🌧️ 1am spiral: everyone on Twitter is doing better than you. (They’re not. But it costs energy anyway.)',
       k: 'bad',
     }),
   },
@@ -432,7 +432,7 @@ const EVENTS: GameEvent[] = [
     weight: 1,
     cond: (s) => s.shippedOnce,
     run: (_s) => ({
-      log: '"Acquisition offer": someone offers $500… for your domain name. You screenshot it for the memoir.',
+      log: '“Acquisition offer”: someone offers $500… for your domain name. You screenshot it for the memoir.',
       k: 'info',
     }),
   },
@@ -462,7 +462,7 @@ const EVENTS: GameEvent[] = [
     weight: 2,
     cond: (s) => s.shippedOnce && s.insight >= 20 && s.paying < 8 && s.week > 12,
     run: (_s) => ({
-      log: '🤔 A user says: "honestly I\'d pay for the OTHER thing you mentioned." Hmm. (Pivot is on the table.)',
+      log: '🤔 A user says: “honestly I’d pay for the OTHER thing you mentioned.” Hmm. (Pivot is on the table.)',
       k: 'info',
     }),
   },
@@ -472,7 +472,7 @@ const EVENTS: GameEvent[] = [
     cond: (s, mode) => mode.id === 'vc' && s.week > 6,
     run: (s) => ({
       energy: clamp(s.energy - 8, 0, 100),
-      log: '🏛️ Board check-in. Someone says "what does the hockey stick look like?" You show a graph. There is silence.',
+      log: '🏛️ Board check-in. Someone says “what does the hockey stick look like?” You show a graph. There is silence.',
       k: 'bad',
     }),
   },
@@ -529,7 +529,7 @@ const EVENTS: GameEvent[] = [
       return {
         paying: s.paying - lost,
         hype: clamp(s.hype - 5, 0, 100),
-        log: `💔 Your biggest account churned — ${lost} seats gone with one email. "Budget cuts. Nothing personal."`,
+        log: `💔 Your biggest account churned — ${lost} seats gone with one email. “Budget cuts. Nothing personal.”`,
         k: 'bad',
       }
     },
@@ -544,7 +544,7 @@ const EVENTS: GameEvent[] = [
         users: s.users + u,
         hype: clamp(s.hype + 40, 0, 100),
         celeb: true,
-        log: `🦄 A celebrity you've never met tweets your product unprompted. +${u} users overnight. You refresh the dashboard 50 times.`,
+        log: `🦄 A celebrity you’ve never met tweets your product unprompted. +${u} users overnight. You refresh the dashboard 50 times.`,
         k: 'good',
       }
     },
@@ -564,13 +564,13 @@ const EVENTS: GameEvent[] = [
     weight: 2,
     cond: (s) => s.week > 20 && s.paying >= 25,
     choice: {
-      text: '🤝 A bigger competitor emails: "We\'d like to acquire you." The number on the term sheet is real money — but the journey would be over.',
+      text: '🤝 A bigger competitor emails: “We’d like to acquire you.” The number on the term sheet is real money — but the journey would be over.',
       a: {
         label: 'Take the money — sell the company',
         run: (s) => ({
           acquired: true,
           exitPrice: 8000 + s.paying * 400,
-          log: "You signed. Wire received. It's over — and it's real.",
+          log: 'You signed. Wire received. It’s over — and it’s real.',
         }),
       },
       b: {
@@ -725,7 +725,7 @@ export function doActionEffects(s: GameState, id: string, rng: Rng): WorkingStat
     const gain = ri(rng, 'action-variance', 7, 12)
     n.insight = clamp(n.insight + gain, 0, 100)
     n.talks++
-    n._log = `💬 ${ri(rng, 'action-variance', 3, 8)} user conversations. Insight +${gain}. One person described a problem you'd never considered.`
+    n._log = `💬 ${ri(rng, 'action-variance', 3, 8)} user conversations. Insight +${gain}. One person described a problem you’d never considered.`
     if (n.shippedOnce && rng('action-variance') < 0.3) {
       const u = ri(rng, 'action-variance', 1, 4)
       n.users += u
@@ -745,7 +745,7 @@ export function doActionEffects(s: GameState, id: string, rng: Rng): WorkingStat
     n.hype = clamp(n.hype + (n.shippedOnce ? 8 : 18), 0, 100)
     n._log = n.shippedOnce
       ? `🚀 Update shipped. +${newU} users, +${Math.max(0, newPaying)} paying. The changelog tweet got 11 likes.`
-      : `🚀 YOU LAUNCHED. +${newU} users, +${Math.max(0, newPaying)} paying. It's embarrassing. It's live. That's the point.`
+      : `🚀 YOU LAUNCHED. +${newU} users, +${Math.max(0, newPaying)} paying. It’s embarrassing. It’s live. That’s the point.`
     if (!n.shippedOnce) n.firstShipWeek = n.week
     n.shippedOnce = true
     n.product = clamp(n.product - 5, 0, 100)
@@ -754,7 +754,7 @@ export function doActionEffects(s: GameState, id: string, rng: Rng): WorkingStat
     n.energy -= 15
     n.debt = Math.max(0, n.debt - 25)
     n.product = clamp(n.product + 2, 0, 100)
-    n._log = '🧹 You refactored the spaghetti. Deploys are boring again. (Debt −25.)'
+    n._log = '🧹 You refactored the spaghetti. Deploys are boring again. (Tech debt −25.)'
   } else if (id === 'pivot') {
     n.energy -= 25
     n.pivots++

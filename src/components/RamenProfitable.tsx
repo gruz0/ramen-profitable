@@ -256,7 +256,7 @@ const localDateStr = () => {
 }
 
 const GRADE_COLOR: Record<Grade, string> = {
-  S: C.gold,
+  S: C.ink, // sits on a gold tile: gold text on broth is unreadable
   A: C.green,
   B: C.vc,
   C: C.inkSoft,
@@ -291,7 +291,7 @@ function Stat({ label, value, sub, color }: StatProps) {
     >
       <div
         style={{
-          fontSize: 10,
+          fontSize: '0.6875rem',
           fontWeight: 700,
           letterSpacing: 0.8,
           textTransform: 'uppercase',
@@ -303,7 +303,7 @@ function Stat({ label, value, sub, color }: StatProps) {
       <div
         style={{
           fontFamily: font.mono,
-          fontSize: 17,
+          fontSize: '1.0625rem',
           fontWeight: 700,
           color: color || C.ink,
           lineHeight: 1.2,
@@ -311,7 +311,7 @@ function Stat({ label, value, sub, color }: StatProps) {
       >
         {value}
       </div>
-      {sub && <div style={{ fontSize: 10, color: C.inkSoft }}>{sub}</div>}
+      {sub && <div style={{ fontSize: '0.6875rem', color: C.inkSoft }}>{sub}</div>}
     </div>
   )
 }
@@ -330,7 +330,7 @@ function Bar({ label, value, color, animate = true }: BarProps) {
         style={{
           display: 'flex',
           justifyContent: 'space-between',
-          fontSize: 10,
+          fontSize: '0.6875rem',
           fontWeight: 700,
           textTransform: 'uppercase',
           letterSpacing: 0.6,
@@ -391,7 +391,7 @@ function RamenShelf({ weeksLeft, profitable }: RamenShelfProps) {
       >
         <span
           style={{
-            fontSize: 10,
+            fontSize: '0.6875rem',
             fontWeight: 700,
             letterSpacing: 0.8,
             textTransform: 'uppercase',
@@ -403,9 +403,9 @@ function RamenShelf({ weeksLeft, profitable }: RamenShelfProps) {
         <span
           style={{
             fontFamily: font.mono,
-            fontSize: 12,
+            fontSize: '0.75rem',
             fontWeight: 700,
-            color: profitable ? C.green : weeksLeft < 8 ? C.red : C.ink,
+            color: profitable ? C.green : weeksLeft < 8 ? C.redDark : C.ink,
           }}
         >
           {profitable
@@ -416,10 +416,11 @@ function RamenShelf({ weeksLeft, profitable }: RamenShelfProps) {
         </span>
       </div>
       <div
+        aria-hidden="true"
         style={{
           display: 'flex',
           gap: 2,
-          fontSize: 20,
+          fontSize: 'min(1.25rem, 4.6vw)',
           filter: profitable ? 'drop-shadow(0 0 6px #FFB81C)' : 'none',
         }}
       >
@@ -467,7 +468,7 @@ const HERO_FRAMES = [
     shelf: 4,
     bars: [41, 64, 58, 42],
     k: 'bad',
-    log: '📉 Churn wave: 5 customers cancelled. One left feedback: "cool but I forgot it existed."',
+    log: '📉 Churn wave: 5 customers cancelled. One left feedback: “cool but I forgot it existed.”',
   },
   {
     wk: 26,
@@ -475,7 +476,7 @@ const HERO_FRAMES = [
     shelf: 4,
     bars: [31, 66, 67, 40],
     k: 'info',
-    log: "💬 6 user conversations. One person described a problem you'd never considered.",
+    log: '💬 6 user conversations. One person described a problem you’d never considered.',
   },
   {
     wk: 27,
@@ -498,8 +499,8 @@ const HERO_LOG_BG: Record<string, string> = {
   info: C.broth,
 }
 
-// Reduced motion ≠ frozen widget: frames still rotate (it's a discrete
-// content update every 4 s), only the easing is dropped — swaps are instant.
+// Under reduced motion the demo starts paused; the toggle can still play it,
+// and frames then swap instantly.
 const REDUCED_MQ = '(prefers-reduced-motion: reduce)'
 const subscribeReducedMotion = (cb: () => void) => {
   const mq = window.matchMedia(REDUCED_MQ)
@@ -512,15 +513,22 @@ const getReducedMotionServer = () => false
 function HeroDemoCard() {
   const [frame, setFrame] = useState(0)
   const reduced = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, getReducedMotionServer)
+  // null = the player has not touched the toggle, so follow their motion preference
+  const [paused, setPaused] = useState<boolean | null>(null)
+  const playing = !(paused ?? reduced)
   useEffect(() => {
+    if (!playing) return
     const id = setInterval(() => setFrame((x) => (x + 1) % HERO_FRAMES.length), 4000)
     return () => clearInterval(id)
-  }, [])
+  }, [playing])
   const f = HERO_FRAMES[frame]
   return (
-    <div className="rp-hero-card" aria-hidden="true">
+    <div className="rp-hero-card">
       <div
+        aria-hidden="true"
+        className="rp-hero-float"
         style={{
+          animationPlayState: playing ? 'running' : 'paused',
           background: C.broth,
           border: `3px solid ${C.ink}`,
           borderRadius: 16,
@@ -546,7 +554,7 @@ function HeroDemoCard() {
               borderRadius: 99,
               padding: '3px 12px',
               fontFamily: font.display,
-              fontSize: 13,
+              fontSize: '0.8125rem',
               transform: 'rotate(-3deg)',
               boxShadow: `2px 2px 0 ${C.ink}`,
             }}
@@ -556,7 +564,7 @@ function HeroDemoCard() {
           <div style={{ textAlign: 'right' }}>
             <div
               style={{
-                fontSize: 10,
+                fontSize: '0.6875rem',
                 fontWeight: 700,
                 letterSpacing: 0.8,
                 textTransform: 'uppercase',
@@ -568,7 +576,7 @@ function HeroDemoCard() {
             <div
               style={{
                 fontFamily: font.mono,
-                fontSize: 22,
+                fontSize: '1.375rem',
                 fontWeight: 700,
                 color: C.green,
                 lineHeight: 1.1,
@@ -590,7 +598,7 @@ function HeroDemoCard() {
         >
           <div
             style={{
-              fontSize: 9,
+              fontSize: '0.6875rem',
               fontWeight: 700,
               letterSpacing: 0.8,
               textTransform: 'uppercase',
@@ -599,7 +607,7 @@ function HeroDemoCard() {
           >
             Runway · the ramen shelf
           </div>
-          <div style={{ fontSize: 19, marginTop: 3 }}>
+          <div style={{ fontSize: '1.1875rem', marginTop: 3 }}>
             <span>{'🍜'.repeat(f.shelf)}</span>
             <span style={{ opacity: 0.22 }}>{'🍜'.repeat(8 - f.shelf)}</span>
           </div>
@@ -625,7 +633,7 @@ function HeroDemoCard() {
             border: `2px solid ${C.ink}`,
             borderRadius: 10,
             padding: '8px 12px',
-            fontSize: 12,
+            fontSize: '0.75rem',
             lineHeight: 1.45,
             minHeight: 52,
             transition: reduced ? 'none' : 'background .4s',
@@ -634,6 +642,9 @@ function HeroDemoCard() {
           {f.log}
         </div>
       </div>
+      <button type="button" className="rp-demo-toggle" onClick={() => setPaused(playing)}>
+        {playing ? '⏸ Pause demo' : '▶ Play demo'}
+      </button>
     </div>
   )
 }
@@ -650,7 +661,7 @@ export default function RamenProfitable() {
   const [pending, setPending] = useState<PendingEvent | null>(null)
   const [winWeek, setWinWeek] = useState<number | null>(null)
   const [loseReason, setLoseReason] = useState<'cash' | 'board'>('cash')
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const [newUnlocks, setNewUnlocks] = useState<string[]>([])
   const [lossCount, setLossCount] = useState(0)
   const [runSeed, setRunSeed] = useState<string | null>(null)
@@ -662,6 +673,12 @@ export default function RamenProfitable() {
   const [firedMilestones, setFiredMilestones] = useState<string[]>([])
   const [breakEvenWk, setBreakEvenWk] = useState(0)
   const [runStreak, setRunStreak] = useState(0)
+  // how many feed entries the last resolved week added
+  const [latestCount, setLatestCount] = useState(1)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const eventRef = useRef<HTMLDivElement>(null)
+  const lastAction = useRef<string | null>(null)
+  const prevScreen = useRef(screen)
   const [startupName, setStartupName] = useState(() => {
     if (typeof window === 'undefined') return ''
     try {
@@ -677,6 +694,28 @@ export default function RamenProfitable() {
   const dailyRec = useSyncExternalStore(subscribeAchievements, getDailySnapshot, getDailyServerSnapshot)
   // All game rolls go through this — seeded for daily/replay runs, Math.random otherwise.
   const rng: Rng = (ch) => (seededRef.current?.rng ?? defaultRng)(ch)
+
+  // A new screen starts at the top, with focus on its heading.
+  useEffect(() => {
+    if (prevScreen.current === screen) return
+    prevScreen.current = screen
+    window.scrollTo(0, 0)
+    headingRef.current?.focus({ preventScroll: true })
+  }, [screen])
+
+  // An event takes focus. Afterwards, or when the last move's button goes away, focus returns to the moves.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: s.week re-runs this after a move that had no event
+  useEffect(() => {
+    if (screen !== 'play') return
+    if (pending) {
+      eventRef.current?.focus()
+      return
+    }
+    if (!lastAction.current || (document.activeElement && document.activeElement !== document.body)) return
+    const move = document.querySelector<HTMLButtonElement>(`[data-action="${lastAction.current}"]:enabled`)
+    if (move) move.focus()
+    else headingRef.current?.focus({ preventScroll: true })
+  }, [pending, screen, s.week])
 
   const mrr = s.paying * PRICE
   const netWeekly = mrr / 4.33 - (mode.burn + s.burnBump)
@@ -705,7 +744,9 @@ export default function RamenProfitable() {
     setS({ ...START, cash: m.cash, log: startLog(name || undefined) })
     setWinWeek(null)
     setLoseReason('cash')
-    setCopied(false)
+    setCopyState('idle')
+    setLatestCount(1)
+    lastAction.current = null
     setNewUnlocks([])
     setPending(null)
     setRefactorNewUntil(0)
@@ -742,7 +783,7 @@ export default function RamenProfitable() {
     const logs = [...extraLogs]
     if (n._burnout) {
       logs.unshift({
-        t: "🥀 BURNOUT. You collapsed for two weeks. The product gathered dust; rent didn't.",
+        t: '🥀 BURNOUT. You collapsed for two weeks. The product gathered dust; rent didn’t.',
         k: 'bad',
       })
       delete n._burnout
@@ -803,6 +844,7 @@ export default function RamenProfitable() {
         })
     }
     n = addLogs(n, logs)
+    setLatestCount(logs.length)
     setS(n)
     const trackRunEnded = (o: RunOutcome) => {
       const g = o === 'won' ? gradeForWin(mode.id, n.week) : undefined
@@ -840,6 +882,7 @@ export default function RamenProfitable() {
     // Seeded runs derive rolls from the current week — counters reset here.
     // resolveChoice() continues the same week's counters, so no setWeek there.
     seededRef.current?.setWeek(s.week)
+    lastAction.current = id
     let interim = doActionEffects(s, id, rng)
     const actionLog: LogEntry = { w: s.week, t: interim._log ?? '', k: 'info' }
     delete interim._log
@@ -882,7 +925,7 @@ export default function RamenProfitable() {
     else if (s.talks < 4) L.push('More user conversations = bigger build multiplier. Insight compounds.')
     if (!s.shippedOnce) L.push('You never launched. A perfect product nobody sees earns $0 MRR.')
     else if (s.ships === 1) L.push('You shipped once. Winners ship updates constantly — each ship converts users.')
-    if (s.freelances > 6) L.push("Heavy freelancing kept you alive but going sideways. Oxygen isn't progress.")
+    if (s.freelances > 6) L.push('Heavy freelancing kept you alive but going sideways. Oxygen isn’t progress.')
     if (s.builds > s.talks * 3 && s.talks > 0)
       L.push('Lots of building, little listening. Insight makes every build week count double.')
     if (s.pivots >= 3) L.push('Three+ pivots is a lot of boat-burning. Sometimes the answer is depth, not direction.')
@@ -932,12 +975,12 @@ export default function RamenProfitable() {
   async function copyCard() {
     try {
       await navigator.clipboard.writeText(runCard)
-      setCopied(true)
+      setCopyState('copied')
       trackEvent('run_card_copied')
+      setTimeout(() => setCopyState('idle'), 2000)
     } catch {
-      setCopied(false)
+      setCopyState('failed')
     }
-    setTimeout(() => setCopied(false), 2000)
   }
 
   // ─────────── frame + header ───────────
@@ -955,24 +998,31 @@ export default function RamenProfitable() {
     >
       <style>{`.rp-wrap{width:100%;max-width:520px;margin:0 auto;padding:0 12px 32px}
         .rp-head{background:${C.red};border-bottom:3px solid ${C.ink}}
-        .rp-head-inner{max-width:520px;margin:0 auto;padding:14px 12px 12px;position:relative}
+        .rp-head-inner{max-width:520px;margin:0 auto;padding:14px 12px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px}
+        .rp-wordmark{font-size:min(1.625rem,5.6vw)}
+        .rp-latest{margin-top:14px;background:${C.card};border:1.5px solid ${C.ink};border-radius:10px;padding:8px 10px;font-size:0.8125rem;line-height:1.45}
+        .rp-latest span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;min-height:5.8em}
         .rp-play-cols{display:block}
-        .rp-trophies{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-        .rp-features{display:grid;gap:10px}
-        @media(min-width:500px){.rp-features{grid-template-columns:repeat(3,1fr)}}
-        .rp-hero{position:relative;margin-top:16px;background:linear-gradient(135deg,${C.red} 0%,${C.redDark} 100%);border:3px solid ${C.ink};border-radius:20px;box-shadow:8px 8px 0 ${C.ink};overflow:hidden}
-        .rp-hero-ring1{position:absolute;top:-110px;right:-90px;width:340px;height:340px;border-radius:50%;border:22px solid rgba(255,184,28,.18)}
+        .rp-trophies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow-wrap:anywhere}
+        .rp-mode-grid{overflow-wrap:anywhere}
+        .rp-features{display:grid;gap:10px;overflow-wrap:anywhere}
+        @media(min-width:31.25em){.rp-features{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        .rp-hero{position:relative;margin-top:16px;background:${C.redDark};border:3px solid ${C.ink};border-radius:20px;box-shadow:8px 8px 0 ${C.ink};overflow:hidden}
+        .rp-hero-ring1{position:absolute;top:-110px;right:-90px;width:340px;height:340px;border-radius:50%;border:22px solid rgba(255,184,28,.1)}
         .rp-hero-ring2{position:absolute;bottom:-120px;left:-80px;width:280px;height:280px;border-radius:50%;border:18px solid rgba(43,29,20,.15)}
         .rp-hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px;padding:34px 20px 38px}
         .rp-hero-left{display:flex;flex-direction:column;align-items:center;min-width:0}
-        .rp-hero-tag{font-size:11px;font-weight:700;letter-spacing:2.5px;color:${C.goldSoft};text-transform:uppercase}
-        .rp-hero-title{margin:12px 0 0;font-family:${font.display};font-weight:400;font-size:clamp(42px,11.5vw,72px);line-height:1.04;color:#fff;text-shadow:4px 4px 0 ${C.ink};letter-spacing:.5px}
+        .rp-hero-tag{font-size:0.6875rem;font-weight:700;letter-spacing:2.5px;color:${C.goldSoft};text-transform:uppercase}
+        .rp-hero-title{margin:12px 0 0;font-family:${font.display};font-weight:400;font-size:min(clamp(2.625rem,11.5vw,4.5rem),13.5vw);line-height:1.04;color:#fff;text-shadow:4px 4px 0 ${C.ink};letter-spacing:.5px}
         .rp-hero-title span{color:${C.gold}}
-        .rp-hero-sub{margin:18px 0 0;font-size:15px;line-height:1.6;color:#FFD9CC;max-width:430px}
-        .rp-cta{margin-top:26px;background:${C.gold};color:${C.ink};border:3px solid ${C.ink};box-shadow:5px 5px 0 ${C.ink};border-radius:14px;padding:16px 28px;font-family:${font.display};font-size:18px;letter-spacing:.5px;cursor:pointer;transition:transform .06s;width:100%;max-width:420px}
-        .rp-cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 ${C.ink}}
-        .rp-hero-note{margin-top:12px;font-size:11px;font-weight:600;color:rgba(255,255,255,.78)}
-        .rp-hero-card{width:100%;max-width:340px;animation:rp-float 6s ease-in-out infinite}
+        .rp-hero-sub{margin:18px 0 0;font-size:0.9375rem;line-height:1.6;color:#FFD9CC;max-width:430px}
+        .rp-cta{margin-top:26px;background:${C.gold};color:${C.ink};border:3px solid ${C.ink};box-shadow:5px 5px 0 ${C.ink};border-radius:14px;padding:16px 28px;font-family:${font.display};font-size:1.125rem;letter-spacing:.5px;cursor:pointer;width:100%;max-width:420px}
+        .rp-press{transition:transform .06s;-webkit-tap-highlight-color:transparent}
+        .rp-press:enabled:active{transform:translate(2px,2px);box-shadow:1px 1px 0 ${C.ink}!important}
+        .rp-hero-note{margin-top:12px;font-size:0.6875rem;font-weight:600;color:#FFD9CC}
+        .rp-hero-card{width:100%;max-width:340px;text-align:center}
+        .rp-hero-float{animation:rp-float 6s ease-in-out infinite}
+        .rp-demo-toggle{margin-top:20px;min-height:32px;padding:4px 14px;background:transparent;color:#FFD9CC;border:1.5px solid #FFD9CC;border-radius:99px;font-size:0.75rem;font-weight:700;cursor:pointer}
         @keyframes rp-float{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-9px)}}
         @media(min-width:800px){
           .rp-wrap{max-width:980px}
@@ -990,11 +1040,13 @@ export default function RamenProfitable() {
           .rp-hero-left{flex:1;align-items:flex-start}
           .rp-hero-card{flex:0 0 350px}
           .rp-cta{width:auto}
+          .rp-latest{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
         }
-        button:focus-visible{outline:3px solid ${C.gold};outline-offset:2px}
+        :where(button,a,input,[tabindex]):focus-visible{outline:3px solid ${C.ink};outline-offset:2px}
+        .rp-onred :focus-visible{outline-color:#fff}
         @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}`}</style>
       {hdr}
-      <div className="rp-wrap">{children}</div>
+      <main className="rp-wrap">{children}</main>
     </div>
   )
 
@@ -1006,53 +1058,57 @@ export default function RamenProfitable() {
   }
 
   const header = (
-    <div className="rp-head">
+    <header className="rp-head rp-onred">
       <div className="rp-head-inner">
-        <button
-          type="button"
-          onClick={goHome}
-          aria-label="Back to the game start screen"
-          style={{
-            display: 'block',
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            cursor: 'pointer',
-            fontFamily: font.display,
-            fontSize: 26,
-            color: '#fff',
-            letterSpacing: 0.5,
-            lineHeight: 1,
-            textShadow: `2px 2px 0 ${C.ink}`,
-          }}
-        >
-          RAMEN<span style={{ color: C.gold }}>PROFITABLE</span>
-        </button>
-        <div
-          style={{
-            fontSize: 10,
-            color: C.goldSoft,
-            fontWeight: 700,
-            letterSpacing: 2,
-            textTransform: 'uppercase',
-            marginTop: 2,
-          }}
-        >
-          instant startup · just add suffering
+        <div style={{ flex: 1, minWidth: 'min-content' }}>
+          <button
+            type="button"
+            className="rp-wordmark"
+            onClick={goHome}
+            aria-label="RamenProfitable: back to the start screen"
+            style={{
+              display: 'block',
+              background: 'none',
+              border: 'none',
+              padding: '3px 0',
+              cursor: 'pointer',
+              fontFamily: font.display,
+              color: '#fff',
+              letterSpacing: 0.5,
+              lineHeight: 1,
+              textShadow: `2px 2px 0 ${C.ink}`,
+            }}
+          >
+            RAMEN<span style={{ color: C.gold }}>PROFITABLE</span>
+          </button>
+          <div
+            style={{
+              display: 'inline-block',
+              background: C.ink,
+              color: C.goldSoft,
+              borderRadius: 6,
+              padding: '2px 8px',
+              fontSize: '0.6875rem',
+              fontWeight: 700,
+              letterSpacing: 1,
+              textTransform: 'uppercase',
+              marginTop: 6,
+            }}
+          >
+            instant startup · just add suffering
+          </div>
         </div>
         {screen === 'play' && (
           <div
             style={{
-              position: 'absolute',
-              right: 12,
-              top: 12,
               background: mode.id === 'vc' ? C.vc : C.gold,
               color: mode.id === 'vc' ? '#fff' : C.ink,
               border: `2px solid ${C.ink}`,
               borderRadius: 99,
               padding: '4px 10px',
               fontFamily: font.display,
-              fontSize: 13,
+              fontSize: '0.8125rem',
+              whiteSpace: 'nowrap',
               transform: 'rotate(3deg)',
               boxShadow: `2px 2px 0 ${C.ink}`,
             }}
@@ -1062,14 +1118,14 @@ export default function RamenProfitable() {
           </div>
         )}
       </div>
-    </div>
+    </header>
   )
 
   // ─────────── splash screen ───────────
   if (screen === 'splash') {
     return frame(
       <>
-        <div className="rp-hero">
+        <div className="rp-hero rp-onred">
           <div className="rp-hero-ring1" />
           <div className="rp-hero-ring2" />
           <div className="rp-hero-inner">
@@ -1094,19 +1150,19 @@ export default function RamenProfitable() {
           </div>
         </div>
 
-        <div
+        <h2
           style={{
             textAlign: 'center',
             fontFamily: font.display,
-            fontSize: 20,
+            fontSize: '1.25rem',
             lineHeight: 1.3,
             letterSpacing: 0.3,
             margin: '30px auto 0',
             maxWidth: 560,
           }}
         >
-          Most startup advice is useless until you&apos;ve felt the pain.
-        </div>
+          Most startup advice is useless until you’ve felt the pain.
+        </h2>
 
         <div className="rp-features" style={{ marginTop: 18 }}>
           {(
@@ -1138,20 +1194,20 @@ export default function RamenProfitable() {
                 padding: '12px 14px',
               }}
             >
-              <div style={{ fontSize: 22 }}>{f.icon}</div>
-              <div
+              <div style={{ fontSize: '1.375rem' }}>{f.icon}</div>
+              <h3
                 style={{
                   fontFamily: font.display,
-                  fontSize: 12,
+                  fontSize: '0.75rem',
                   marginTop: 5,
                   letterSpacing: 0.5,
                 }}
               >
                 {f.title.toUpperCase()}
-              </div>
+              </h3>
               <div
                 style={{
-                  fontSize: 12,
+                  fontSize: '0.75rem',
                   color: C.inkSoft,
                   lineHeight: 1.45,
                   marginTop: 4,
@@ -1165,6 +1221,7 @@ export default function RamenProfitable() {
 
         <button
           type="button"
+          className="rp-press"
           onClick={() => setScreen('start')}
           style={{
             display: 'block',
@@ -1177,29 +1234,16 @@ export default function RamenProfitable() {
             borderRadius: 14,
             padding: '16px',
             fontFamily: font.display,
-            fontSize: 20,
+            fontSize: '1.25rem',
             cursor: 'pointer',
             letterSpacing: 0.5,
-            transition: 'transform .06s',
-          }}
-          onMouseDown={(e) => {
-            e.currentTarget.style.transform = 'translate(3px,3px)'
-            e.currentTarget.style.boxShadow = `2px 2px 0 ${C.ink}`
-          }}
-          onMouseUp={(e) => {
-            e.currentTarget.style.transform = 'none'
-            e.currentTarget.style.boxShadow = `5px 5px 0 ${C.ink}`
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'none'
-            e.currentTarget.style.boxShadow = `5px 5px 0 ${C.ink}`
           }}
         >
           🍜 QUIT YOUR 9-5
         </button>
         <p
           style={{
-            fontSize: 11,
+            fontSize: '0.6875rem',
             textAlign: 'center',
             color: C.inkSoft,
             margin: '8px 0 0',
@@ -1214,7 +1258,7 @@ export default function RamenProfitable() {
             marginTop: 20,
             paddingTop: 16,
             borderTop: `1.5px solid #EFE4D4`,
-            fontSize: 12,
+            fontSize: '0.75rem',
             color: C.inkSoft,
           }}
         >
@@ -1230,7 +1274,7 @@ export default function RamenProfitable() {
           >
             Alex Kadyrov
           </a>
-          {' — '}A game about what they don&apos;t teach in YC
+          {' — '}A game about what they don’t teach in YC
           {' · '}
           <a
             href={CHANGELOG_HREF}
@@ -1337,13 +1381,13 @@ export default function RamenProfitable() {
             gap: 6,
           }}
         >
-          <span style={{ fontFamily: font.display, fontSize: 16 }}>
+          <h2 style={{ fontFamily: font.display, fontSize: '1rem' }}>
             📅 DAILY #{todayN}
             {streakNow > 0 && (
               <span
                 style={{
                   fontFamily: font.mono,
-                  fontSize: 11,
+                  fontSize: '0.6875rem',
                   fontWeight: 700,
                   background: C.goldSoft,
                   border: `1.5px solid ${C.ink}`,
@@ -1354,13 +1398,13 @@ export default function RamenProfitable() {
                 }}
                 title={dailyPlayed ? 'Daily streak' : 'Play today to keep the streak alive'}
               >
-                🔥 {streakNow}
+                🔥 {streakNow}-day streak
               </span>
             )}
-          </span>
+          </h2>
           <span
             style={{
-              fontSize: 10,
+              fontSize: '0.6875rem',
               fontWeight: 700,
               letterSpacing: 0.8,
               textTransform: 'uppercase',
@@ -1376,13 +1420,13 @@ export default function RamenProfitable() {
         </div>
         <p
           style={{
-            fontSize: 12.5,
+            fontSize: '0.78125rem',
             color: C.inkSoft,
             lineHeight: 1.5,
             margin: '8px 0 0',
           }}
         >
-          Same seed for everyone — week 31&apos;s chaos hits every founder alike. One attempt. New run at midnight.
+          Same seed for everyone — week 31’s chaos hits every founder alike. One attempt. New run at midnight.
         </p>
         {dailyPlayed ? (
           <div
@@ -1393,7 +1437,7 @@ export default function RamenProfitable() {
               borderRadius: 8,
               padding: '8px 12px',
               fontFamily: font.mono,
-              fontSize: 12.5,
+              fontSize: '0.78125rem',
               fontWeight: 700,
             }}
           >
@@ -1413,12 +1457,12 @@ export default function RamenProfitable() {
               borderRadius: 8,
               padding: '8px 16px',
               fontFamily: font.display,
-              fontSize: 12,
+              fontSize: '0.75rem',
               letterSpacing: 0.6,
               cursor: 'pointer',
             }}
           >
-            PLAY TODAY&apos;S DAILY
+            PLAY TODAY’S DAILY
           </button>
         )}
       </div>
@@ -1427,11 +1471,12 @@ export default function RamenProfitable() {
     return frame(
       <>
         <div
+          className="rp-onred"
           style={{
             position: 'relative',
             overflow: 'hidden',
             marginTop: 20,
-            background: `linear-gradient(135deg, ${C.red} 0%, ${C.redDark} 100%)`,
+            background: C.redDark,
             border: `3px solid ${C.ink}`,
             boxShadow: `6px 6px 0 ${C.ink}`,
             borderRadius: 16,
@@ -1447,43 +1492,46 @@ export default function RamenProfitable() {
               width: 190,
               height: 190,
               borderRadius: '50%',
-              border: '14px solid rgba(255,184,28,.18)',
+              border: '14px solid rgba(255,184,28,.1)',
             }}
           />
-          <div
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
             style={{
               position: 'relative',
               fontFamily: font.display,
-              fontSize: 22,
+              fontSize: '1.375rem',
+              lineHeight: 1.25,
               textShadow: `2px 2px 0 ${C.ink}`,
               letterSpacing: 0.4,
             }}
           >
             One laptop. One shot.
-          </div>
+          </h1>
           <p
             style={{
               position: 'relative',
-              fontSize: 14,
+              fontSize: '0.875rem',
               lineHeight: 1.55,
               margin: '10px 0 0',
               color: '#FFD9CC',
               maxWidth: 560,
             }}
           >
-            Pick one move each week. Survive random chaos. Hit your MRR goal before the money — or the board&apos;s
-            patience — runs out.
+            Pick one move each week. Survive random chaos. Hit your MRR goal before the money — or the board’s patience
+            — runs out.
           </p>
           <p
             style={{
               position: 'relative',
-              fontSize: 12.5,
+              fontSize: '0.78125rem',
               lineHeight: 1.5,
               margin: '10px 0 0',
               color: C.goldSoft,
             }}
           >
-            💡 Founders who fail usually built too long, launched too late, and never talked to users. Don&apos;t be a
+            💡 Founders who fail usually built too long, launched too late, and never talked to users. Don’t be a
             statistic.
           </p>
         </div>
@@ -1505,28 +1553,27 @@ export default function RamenProfitable() {
           <label
             htmlFor="rp-startup-name"
             style={{
-              fontSize: 10,
+              fontSize: '0.6875rem',
               fontWeight: 700,
               letterSpacing: 0.8,
               textTransform: 'uppercase',
               color: C.inkSoft,
-              whiteSpace: 'nowrap',
             }}
           >
-            Your startup
+            Your startup (optional)
           </label>
           <input
             id="rp-startup-name"
             type="text"
             value={startupName}
             maxLength={NAME_MAX}
-            placeholder="Unnamed Inc. (optional)"
+            placeholder="Unnamed Inc."
             onChange={(e) => setStartupName(e.target.value)}
             style={{
               flex: 1,
               minWidth: 140,
               fontFamily: font.mono,
-              fontSize: 14,
+              fontSize: '1rem',
               fontWeight: 700,
               color: C.ink,
               background: C.broth,
@@ -1537,6 +1584,7 @@ export default function RamenProfitable() {
           />
           <button
             type="button"
+            className="rp-press"
             onClick={() => setStartupName(generateName())}
             aria-label="Generate a startup name"
             title="Generate a name"
@@ -1545,7 +1593,7 @@ export default function RamenProfitable() {
               border: `2px solid ${C.ink}`,
               borderRadius: 8,
               padding: '5px 10px',
-              fontSize: 15,
+              fontSize: '0.9375rem',
               cursor: 'pointer',
               boxShadow: `2px 2px 0 ${C.ink}`,
             }}
@@ -1567,18 +1615,18 @@ export default function RamenProfitable() {
               padding: '14px 16px',
             }}
           >
-            <span style={{ fontFamily: font.display, fontSize: 15 }}>🎲 CHALLENGE RUN</span>
+            <h2 style={{ fontFamily: font.display, fontSize: '0.9375rem' }}>🎲 CHALLENGE RUN</h2>
             <p
               style={{
-                fontSize: 12.5,
+                fontSize: '0.78125rem',
                 color: C.inkSoft,
                 lineHeight: 1.5,
                 margin: '6px 0 0',
               }}
             >
               Someone dared you to beat their run on seed{' '}
-              <strong style={{ fontFamily: font.mono }}>{replaySeed}</strong> — same chaos, your choices. Doesn&apos;t
-              touch your daily attempt.
+              <strong style={{ fontFamily: font.mono }}>{replaySeed}</strong> — same chaos, your choices. Doesn’t touch
+              your daily attempt.
             </p>
             <button
               type="button"
@@ -1591,7 +1639,7 @@ export default function RamenProfitable() {
                 borderRadius: 8,
                 padding: '8px 16px',
                 fontFamily: font.display,
-                fontSize: 12,
+                fontSize: '0.75rem',
                 letterSpacing: 0.6,
                 cursor: 'pointer',
               }}
@@ -1601,10 +1649,10 @@ export default function RamenProfitable() {
           </div>
         )}
 
-        <div
+        <h2
           style={{
             fontFamily: font.display,
-            fontSize: 14,
+            fontSize: '0.875rem',
             letterSpacing: 1.2,
             textTransform: 'uppercase',
             margin: '22px 0 10px',
@@ -1612,7 +1660,7 @@ export default function RamenProfitable() {
           }}
         >
           ☠️ Choose your poison
-        </div>
+        </h2>
         <div className="rp-mode-grid">
           {Object.values(MODES).map((m) => {
             const meta = modeMeta[m.id]
@@ -1620,6 +1668,7 @@ export default function RamenProfitable() {
               <button
                 type="button"
                 key={m.id}
+                className="rp-press"
                 onClick={() => newRun(m)}
                 style={{
                   display: 'flex',
@@ -1635,19 +1684,6 @@ export default function RamenProfitable() {
                   cursor: 'pointer',
                   color: C.ink,
                   fontFamily: font.body,
-                  transition: 'transform .06s',
-                }}
-                onMouseDown={(e) => {
-                  e.currentTarget.style.transform = 'translate(3px,3px)'
-                  e.currentTarget.style.boxShadow = `2px 2px 0 ${C.ink}`
-                }}
-                onMouseUp={(e) => {
-                  e.currentTarget.style.transform = 'none'
-                  e.currentTarget.style.boxShadow = `5px 5px 0 ${C.ink}`
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'none'
-                  e.currentTarget.style.boxShadow = `5px 5px 0 ${C.ink}`
                 }}
               >
                 <div
@@ -1655,15 +1691,17 @@ export default function RamenProfitable() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: 6,
                     width: '100%',
                   }}
                 >
-                  <span style={{ fontFamily: font.display, fontSize: 17 }}>
+                  <span style={{ fontFamily: font.display, fontSize: '1.0625rem' }}>
                     {m.icon} {m.name.toUpperCase()}
                   </span>
                   <span
                     style={{
-                      fontSize: 10,
+                      fontSize: '0.6875rem',
                       fontWeight: 700,
                       letterSpacing: 0.8,
                       textTransform: 'uppercase',
@@ -1694,7 +1732,7 @@ export default function RamenProfitable() {
                         borderRadius: 99,
                         padding: '3px 10px',
                         fontFamily: font.mono,
-                        fontSize: 11,
+                        fontSize: '0.6875rem',
                         fontWeight: 700,
                       }}
                     >
@@ -1704,7 +1742,7 @@ export default function RamenProfitable() {
                 </div>
                 <div
                   style={{
-                    fontSize: 12.5,
+                    fontSize: '0.78125rem',
                     color: C.inkSoft,
                     lineHeight: 1.5,
                     marginTop: 10,
@@ -1720,7 +1758,7 @@ export default function RamenProfitable() {
                     background: C.ink,
                     color: m.id === 'vc' ? C.vcSoft : C.gold,
                     fontFamily: font.display,
-                    fontSize: 12,
+                    fontSize: '0.75rem',
                     letterSpacing: 0.6,
                     borderRadius: 8,
                     padding: '7px 14px',
@@ -1733,14 +1771,14 @@ export default function RamenProfitable() {
           })}
         </div>
 
-        <div
+        <h2
           style={{
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'baseline',
             gap: 8,
             fontFamily: font.display,
-            fontSize: 14,
+            fontSize: '0.875rem',
             letterSpacing: 1.2,
             textTransform: 'uppercase',
             margin: '24px 0 10px',
@@ -1750,14 +1788,14 @@ export default function RamenProfitable() {
           <span
             style={{
               fontFamily: font.mono,
-              fontSize: 11,
+              fontSize: '0.6875rem',
               color: C.inkSoft,
               letterSpacing: 0,
             }}
           >
             {unlocked.length}/{ACHIEVEMENTS.length}
           </span>
-        </div>
+        </h2>
         <div className="rp-trophies">
           {ACHIEVEMENTS.map((a) => {
             const got = unlocked.includes(a.id)
@@ -1773,8 +1811,9 @@ export default function RamenProfitable() {
                 }}
               >
                 <div
+                  aria-hidden="true"
                   style={{
-                    fontSize: 18,
+                    fontSize: '1.125rem',
                     filter: got ? 'none' : 'grayscale(1)',
                     opacity: got ? 1 : 0.45,
                   }}
@@ -1784,14 +1823,15 @@ export default function RamenProfitable() {
                 <div
                   style={{
                     fontWeight: 800,
-                    fontSize: 11.5,
+                    fontSize: '0.71875rem',
                     marginTop: 2,
                     color: got ? C.ink : C.inkSoft,
                   }}
                 >
+                  <span className="sr-only">{got ? 'Unlocked: ' : 'Locked: '}</span>
                   {a.name}
                 </div>
-                <div style={{ fontSize: 10.5, color: C.inkSoft, lineHeight: 1.35 }}>{a.desc}</div>
+                <div style={{ fontSize: '0.6875rem', color: C.inkSoft, lineHeight: 1.35 }}>{a.desc}</div>
               </div>
             )
           })}
@@ -1817,10 +1857,14 @@ export default function RamenProfitable() {
             padding: 18,
           }}
         >
-          <div style={{ fontSize: 40, lineHeight: 1 }}>
+          <div style={{ fontSize: '2.5rem', lineHeight: 1 }}>
             {won ? '🍜✨' : acquired ? '🤝💰' : loseReason === 'board' ? '🏛️✂️' : '💀'}
           </div>
-          <div style={{ fontFamily: font.display, fontSize: 22, margin: '8px 0' }}>
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            style={{ fontFamily: font.display, fontSize: '1.375rem', lineHeight: 1.25, margin: '8px 0' }}
+          >
             {won
               ? 'RAMEN PROFITABLE!'
               : acquired
@@ -1828,14 +1872,14 @@ export default function RamenProfitable() {
                 : loseReason === 'board'
                   ? 'THE BOARD PULLED THE PLUG'
                   : 'OUT OF RUNWAY'}
-          </div>
-          <p style={{ fontSize: 14, lineHeight: 1.55 }}>
+          </h1>
+          <p style={{ fontSize: '0.875rem', lineHeight: 1.55 }}>
             {won
               ? `Week ${winWeek}: MRR hit ${fmt(s.paying * PRICE)}. The internet pays your rent now. You did the impossible.`
               : acquired
-                ? `Week ${winWeek}: you signed the papers for ${fmt(s.exitPrice)}. The product gets a "sunset roadmap." You get a quiet beach week and a strange feeling that you'd do it all again.`
+                ? `Week ${winWeek}: you signed the papers for ${fmt(s.exitPrice)}. The product gets a “sunset roadmap.” You get a quiet beach week and a strange feeling that you’d do it all again.`
                 : loseReason === 'board'
-                  ? `Week ${mode.deadline} came and went at ${fmt(mrr)} MRR — short of the ${fmt(mode.goal)} target. The investors "wish you the best on your next chapter."`
+                  ? `Week ${mode.deadline} came and went at ${fmt(mrr)} MRR — short of the ${fmt(mode.goal)} target. The investors “wish you the best on your next chapter.”`
                   : `Week ${s.week}: the bank account hit zero. ${s.shippedOnce ? `You got to ${fmt(mrr)} MRR before the end.` : 'The world never even saw what you built.'} Back to LinkedIn… or back to week 1?`}
           </p>
           {won && breakEvenWk === winWeek && (
@@ -1846,7 +1890,7 @@ export default function RamenProfitable() {
                 boxShadow: `3px 3px 0 ${C.ink}`,
                 borderRadius: 10,
                 padding: '8px 12px',
-                fontSize: 13,
+                fontSize: '0.8125rem',
                 lineHeight: 1.5,
                 fontWeight: 600,
                 margin: '0 0 12px',
@@ -1876,14 +1920,14 @@ export default function RamenProfitable() {
                   height: 58,
                   flexShrink: 0,
                   borderRadius: 12,
-                  background: C.broth,
+                  background: grade === 'S' ? C.gold : C.broth,
                   border: `3px solid ${C.ink}`,
                   boxShadow: `2px 2px 0 ${C.ink}`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontFamily: font.display,
-                  fontSize: 34,
+                  fontSize: '2.125rem',
                   color: GRADE_COLOR[grade],
                   transform: 'rotate(-4deg)',
                 }}
@@ -1894,7 +1938,7 @@ export default function RamenProfitable() {
             <div>
               <div
                 style={{
-                  fontSize: 10,
+                  fontSize: '0.6875rem',
                   fontWeight: 700,
                   letterSpacing: 0.8,
                   textTransform: 'uppercase',
@@ -1906,7 +1950,7 @@ export default function RamenProfitable() {
               <div
                 style={{
                   fontFamily: font.display,
-                  fontSize: 19,
+                  fontSize: '1.1875rem',
                   letterSpacing: 0.4,
                   marginTop: 2,
                 }}
@@ -1929,9 +1973,9 @@ export default function RamenProfitable() {
             <Stat label="Launches" value={s.ships} />
             <Stat label="Pivots" value={s.pivots} />
           </div>
-          <div
+          <h2
             style={{
-              fontSize: 11,
+              fontSize: '0.6875rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: 0.8,
@@ -1940,24 +1984,24 @@ export default function RamenProfitable() {
             }}
           >
             Post-mortem
-          </div>
+          </h2>
           {lessons.map((l, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: static or front-only-growing lists that are never reordered in place
-            <p key={i} style={{ fontSize: 13, lineHeight: 1.5, margin: '0 0 6px' }}>
+            <p key={i} style={{ fontSize: '0.8125rem', lineHeight: 1.5, margin: '0 0 6px' }}>
               · {l}
             </p>
           ))}
           {screen === 'lost' && lossCount >= 2 && (
             <p
               style={{
-                fontSize: 12,
+                fontSize: '0.75rem',
                 color: C.inkSoft,
                 margin: '12px 0 0',
                 paddingTop: 10,
                 borderTop: '1.5px dashed #D8C9B4',
               }}
             >
-              Stuck? There&apos;s an old cheat code for that…{' '}
+              Stuck? There’s an old cheat code for that…{' '}
               <a
                 href={GUIDE_HREF}
                 style={{
@@ -1983,9 +2027,9 @@ export default function RamenProfitable() {
               padding: '12px 14px',
             }}
           >
-            <div
+            <h2
               style={{
-                fontSize: 11,
+                fontSize: '0.6875rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: 0.8,
@@ -1994,12 +2038,12 @@ export default function RamenProfitable() {
               }}
             >
               🏆 Achievement{newUnlocks.length > 1 ? 's' : ''} unlocked
-            </div>
+            </h2>
             {newUnlocks.map((id) => {
               const a = ACHIEVEMENTS.find((x) => x.id === id)
               if (!a) return null
               return (
-                <div key={id} style={{ fontSize: 13, lineHeight: 1.5, fontWeight: 600 }}>
+                <div key={id} style={{ fontSize: '0.8125rem', lineHeight: 1.5, fontWeight: 600 }}>
                   {a.icon} {a.name} <span style={{ color: C.inkSoft, fontWeight: 400 }}>— {a.desc}</span>
                 </div>
               )
@@ -2017,9 +2061,9 @@ export default function RamenProfitable() {
             padding: 14,
           }}
         >
-          <div
+          <h2
             style={{
-              fontSize: 11,
+              fontSize: '0.6875rem',
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: 0.8,
@@ -2028,11 +2072,11 @@ export default function RamenProfitable() {
             }}
           >
             Your run card
-          </div>
+          </h2>
           <pre
             style={{
               fontFamily: font.mono,
-              fontSize: 12.5,
+              fontSize: '0.78125rem',
               lineHeight: 1.6,
               margin: 0,
               whiteSpace: 'pre-wrap',
@@ -2052,18 +2096,25 @@ export default function RamenProfitable() {
             style={{
               marginTop: 10,
               width: '100%',
-              background: copied ? C.green : C.ink,
+              background: copyState === 'copied' ? C.green : C.ink,
               color: '#fff',
               border: `2px solid ${C.ink}`,
               borderRadius: 10,
               padding: '10px',
               fontFamily: font.display,
-              fontSize: 13,
+              fontSize: '0.8125rem',
               cursor: 'pointer',
             }}
           >
-            {copied ? '✓ COPIED — GO BRAG' : '📋 COPY RUN CARD'}
+            {copyState === 'copied' ? '✓ COPIED — GO BRAG' : '📋 COPY RUN CARD'}
           </button>
+          <p
+            role="status"
+            style={{ fontSize: '0.8125rem', lineHeight: 1.5, marginTop: copyState === 'failed' ? 8 : 0 }}
+          >
+            {copyState === 'copied' && <span className="sr-only">Run card copied</span>}
+            {copyState === 'failed' && 'Couldn’t copy. Select the card text above and copy it.'}
+          </p>
         </div>
 
         <div
@@ -2076,6 +2127,7 @@ export default function RamenProfitable() {
         >
           <button
             type="button"
+            className="rp-press"
             onClick={() => newRun(mode)}
             style={{
               background: C.gold,
@@ -2084,7 +2136,7 @@ export default function RamenProfitable() {
               borderRadius: 12,
               padding: '12px 8px',
               fontFamily: font.display,
-              fontSize: 13,
+              fontSize: '0.8125rem',
               cursor: 'pointer',
               color: C.ink,
             }}
@@ -2093,6 +2145,7 @@ export default function RamenProfitable() {
           </button>
           <button
             type="button"
+            className="rp-press"
             onClick={() => setScreen('start')}
             style={{
               background: C.card,
@@ -2101,7 +2154,7 @@ export default function RamenProfitable() {
               borderRadius: 12,
               padding: '12px 8px',
               fontFamily: font.display,
-              fontSize: 13,
+              fontSize: '0.8125rem',
               cursor: 'pointer',
               color: C.ink,
             }}
@@ -2134,7 +2187,7 @@ export default function RamenProfitable() {
           label="Cash"
           value={fmt(s.cash)}
           sub={`−${fmt(mode.burn + s.burnBump)}/wk burn`}
-          color={s.cash < (mode.burn + s.burnBump) * 4 ? C.red : C.ink}
+          color={s.cash < (mode.burn + s.burnBump) * 4 ? C.redDark : C.ink}
         />
         <Stat label="MRR" value={fmt(mrr)} sub={`goal ${fmt(mode.goal)} · ${s.paying} paying`} color={C.green} />
       </div>
@@ -2154,7 +2207,11 @@ export default function RamenProfitable() {
           flexWrap: 'wrap',
         }}
       >
-        <Bar label="Energy" value={s.energy} color={s.energy < 25 ? C.red : C.gold} />
+        <Bar
+          label={s.energy < 25 ? 'Energy · low' : 'Energy'}
+          value={s.energy}
+          color={s.energy < 25 ? C.red : C.gold}
+        />
         <Bar label="Product" value={s.product} color={C.red} />
         <Bar label="Insight" value={s.insight} color={C.green} />
         <Bar label="Hype" value={s.hype} color="#7A4AE2" />
@@ -2176,13 +2233,13 @@ export default function RamenProfitable() {
           <div
             style={{
               fontFamily: font.display,
-              fontSize: 16,
+              fontSize: '1rem',
               letterSpacing: 0.5,
             }}
           >
             🔔 BREAK-EVEN 🍜
           </div>
-          <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 2 }}>
+          <div style={{ fontSize: '0.78125rem', fontWeight: 600, marginTop: 2 }}>
             MRR covers the burn. The ramen pays for itself — everything from here is growth.
           </div>
         </div>
@@ -2190,8 +2247,25 @@ export default function RamenProfitable() {
 
       <div className="rp-play-cols">
         <div className="rp-play-left">
+          {/* On phones the feed sits below the moves, so the latest result is repeated here. Also the live region. */}
+          <div className="rp-latest" role="status">
+            <span>
+              W{s.log[0].w} ·{' '}
+              {s.log
+                .slice(0, latestCount)
+                .filter((e) => e.k !== 'money')
+                .map((e) => e.t)
+                .join(' ')}
+            </span>
+          </div>
           {pending ? (
+            // biome-ignore lint/a11y/useSemanticElements: a focus target for the event, not a form fieldset
             <div
+              ref={eventRef}
+              tabIndex={-1}
+              role="group"
+              aria-labelledby="rp-event-title"
+              aria-describedby="rp-event-text"
               style={{
                 marginTop: 14,
                 background: C.card,
@@ -2201,23 +2275,27 @@ export default function RamenProfitable() {
                 padding: 16,
               }}
             >
-              <div
+              <h1
+                id="rp-event-title"
                 style={{
-                  fontSize: 11,
+                  fontSize: '0.6875rem',
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: 1,
-                  color: C.red,
+                  color: C.redDark,
                   marginBottom: 6,
                 }}
               >
                 ⚡ Event — choose
-              </div>
-              <p style={{ fontSize: 14, lineHeight: 1.55, marginTop: 0 }}>{pending.ev.choice?.text}</p>
+              </h1>
+              <p id="rp-event-text" style={{ fontSize: '0.875rem', lineHeight: 1.55, marginTop: 0 }}>
+                {pending.ev.choice?.text}
+              </p>
               {(['a', 'b'] as const).map((k) => (
                 <button
                   type="button"
                   key={k}
+                  className="rp-press"
                   onClick={() => resolveChoice(k)}
                   style={{
                     display: 'block',
@@ -2229,7 +2307,7 @@ export default function RamenProfitable() {
                     boxShadow: `2px 2px 0 ${C.ink}`,
                     borderRadius: 10,
                     padding: '10px 12px',
-                    fontSize: 13.5,
+                    fontSize: '0.84375rem',
                     fontWeight: 600,
                     cursor: 'pointer',
                     color: C.ink,
@@ -2242,9 +2320,11 @@ export default function RamenProfitable() {
             </div>
           ) : (
             <div style={{ marginTop: 14 }}>
-              <div
+              <h1
+                ref={headingRef}
+                tabIndex={-1}
                 style={{
-                  fontSize: 11,
+                  fontSize: '0.6875rem',
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: 1,
@@ -2253,7 +2333,7 @@ export default function RamenProfitable() {
                 }}
               >
                 {startupName.trim() ? `${startupName.trim()} · ` : ''}Week {s.week} — pick your move
-              </div>
+              </h1>
               <div style={{ display: 'grid', gap: 8 }}>
                 {visibleActions.map((a) => {
                   const disabled = a.id === 'ship' && s.product < 15
@@ -2262,6 +2342,8 @@ export default function RamenProfitable() {
                     <button
                       type="button"
                       key={a.id}
+                      data-action={a.id}
+                      className="rp-press"
                       onClick={() => act(a.id)}
                       disabled={disabled}
                       style={{
@@ -2271,35 +2353,29 @@ export default function RamenProfitable() {
                         textAlign: 'left',
                         width: '100%',
                         background: disabled ? '#EFE7DA' : isPivot ? C.goldSoft : C.card,
-                        border: `2px solid ${C.ink}`,
+                        border: disabled ? `2px dashed ${C.inkSoft}` : `2px solid ${C.ink}`,
                         boxShadow: disabled ? 'none' : `3px 3px 0 ${C.ink}`,
                         borderRadius: 12,
                         padding: '10px 12px',
                         cursor: disabled ? 'not-allowed' : 'pointer',
-                        opacity: disabled ? 0.55 : 1,
-                        color: C.ink,
+                        color: disabled ? C.inkSoft : C.ink,
                         fontFamily: font.body,
-                        transition: 'transform .06s',
-                      }}
-                      onMouseDown={(e) => {
-                        if (!disabled) e.currentTarget.style.transform = 'translate(2px,2px)'
-                      }}
-                      onMouseUp={(e) => {
-                        e.currentTarget.style.transform = 'none'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = 'none'
                       }}
                     >
-                      <span style={{ fontSize: 22 }}>{a.icon}</span>
+                      <span
+                        aria-hidden="true"
+                        style={{ fontSize: '1.375rem', filter: disabled ? 'grayscale(1)' : 'none' }}
+                      >
+                        {a.icon}
+                      </span>
                       <span>
-                        <span style={{ fontWeight: 800, fontSize: 14 }}>{a.name}</span>
+                        <span style={{ fontWeight: 800, fontSize: '0.875rem' }}>{a.name}</span>
                         {a.id === 'refactor' && s.week <= refactorNewUntil && (
                           <span
                             style={{
                               background: C.green,
                               color: '#fff',
-                              fontSize: 9,
+                              fontSize: '0.6875rem',
                               fontWeight: 800,
                               letterSpacing: 0.8,
                               borderRadius: 99,
@@ -2313,17 +2389,17 @@ export default function RamenProfitable() {
                         )}
                         <span
                           style={{
+                            display: 'block',
                             fontFamily: font.mono,
-                            fontSize: 10.5,
+                            fontSize: '0.6875rem',
                             color: C.inkSoft,
-                            marginLeft: 6,
                           }}
                         >
                           {a.cost}
                         </span>
                         <div
                           style={{
-                            fontSize: 12.5,
+                            fontSize: '0.78125rem',
                             color: C.inkSoft,
                             lineHeight: 1.4,
                           }}
@@ -2341,9 +2417,9 @@ export default function RamenProfitable() {
 
         <div className="rp-play-right">
           <div className="rp-feed" style={{ marginTop: 16 }}>
-            <div
+            <h2
               style={{
-                fontSize: 11,
+                fontSize: '0.6875rem',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: 1,
@@ -2352,7 +2428,7 @@ export default function RamenProfitable() {
               }}
             >
               The feed
-            </div>
+            </h2>
             <div style={{ display: 'grid', gap: 6 }}>
               {s.log.slice(0, 8).map((e, i) => (
                 <div
@@ -2364,15 +2440,14 @@ export default function RamenProfitable() {
                     border: `1.5px solid ${C.ink}`,
                     borderRadius: 10,
                     padding: '8px 10px',
-                    fontSize: 12.5,
+                    fontSize: '0.78125rem',
                     lineHeight: 1.45,
-                    opacity: i === 0 ? 1 : 0.85,
                   }}
                 >
                   <span
                     style={{
                       fontFamily: font.mono,
-                      fontSize: 10,
+                      fontSize: '0.6875rem',
                       color: C.inkSoft,
                       marginRight: 6,
                     }}

@@ -147,7 +147,7 @@ const BOOT_STRATS: Strategy[] = [
         action: 'Launch the embarrassing thing 🚀',
         note: (
           <>
-            Usually <b>0 paying</b>. You&apos;re buying hype (+18) and a user pool, not revenue.
+            Usually <b>0 paying</b>. You’re buying hype (+18) and a user pool, not revenue.
           </>
         ),
         energy: '⚡ 50 → 30',
@@ -184,7 +184,7 @@ const BOOT_STRATS: Strategy[] = [
     warn: (
       <>
         ⚠️ Low insight at launch means <b>near-zero conversion on the first few ships</b>. If week 12 arrives with paying
-        &lt; 3 but users &gt; 30, you&apos;re still on track — keep shipping. The pool is the asset.
+        &lt; 3 but users &gt; 30, you’re still on track — keep shipping. The pool is the asset.
       </>
     ),
   },
@@ -192,7 +192,7 @@ const BOOT_STRATS: Strategy[] = [
     badge: 'Rescue only',
     badgeClass: 'badge-risky',
     title: 'The Rescue Pivot',
-    sub: "Pivot is a rescue move for a dead start, not a growth hack. Used correctly it still wins ~95% of runs; used on a healthy product it's a trap.",
+    sub: 'Pivot is a rescue move for a dead start, not a growth hack. Used correctly it still wins ~95% of runs; used on a healthy product it’s a trap.',
     steps: [
       {
         week: 'Check',
@@ -202,7 +202,7 @@ const BOOT_STRATS: Strategy[] = [
         note: (
           <>
             week &gt; 12 · paying &lt; 5 · users &lt; 30 · insight ≥ 20 · energy ≥ 30. In other words: the start is dead
-            and there&apos;s almost nothing to lose.
+            and there’s almost nothing to lose.
           </>
         ),
       },
@@ -346,8 +346,8 @@ const VC_STRATS: Strategy[] = [
         action: 'Launch 🚀',
         note: (
           <>
-            <b>0 paying expected.</b> From now on your investor&apos;s press intros can fire: +15–40 users a pop. The
-            earlier you&apos;re live, the more of them you collect.
+            <b>0 paying expected.</b> From now on your investor’s press intros can fire: +15–40 users a pop. The earlier
+            you’re live, the more of them you collect.
           </>
         ),
         energy: '⚡ 50 → 30',
@@ -384,7 +384,7 @@ const VC_STRATS: Strategy[] = [
       <>
         ⚠️ <b>The deadline kills more runs than the bank balance here.</b> If week 40 arrives below $4,000 MRR, tighten
         the drumbeat — ship every other week with zero idle weeks. Each skipped ship near the end costs ~8–15 paying
-        users you won&apos;t get back.
+        users you won’t get back.
       </>
     ),
   },
@@ -464,11 +464,11 @@ export default function StrategyGuide() {
     --bad-soft: #FCE5E0;
     --vc: #3D2FA0;
     --vc-soft: #E8E5FA;
-    --talk: #1D9E75;
-    --build: #E24B4A;
-    --rest: #8A8A8A;
-    --ship: #7F77DD;
-    --loop: #BA7517;
+    --talk: #137555;
+    --build: #B8302F;
+    --rest: #686868;
+    --ship: #5B52C2;
+    --loop: #8A560E;
     --pivot: #533AB7;
     --display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
     --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -476,49 +476,51 @@ export default function StrategyGuide() {
     background: var(--broth);
     color: var(--ink);
     font-family: var(--body);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
+    overflow-wrap: break-word;
   }
   .sg-body *, .sg-body *::before, .sg-body *::after { box-sizing: border-box; }
   .sg-wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
   .sg-hero { background: var(--red); border-bottom: 3px solid var(--ink); padding: 26px 16px 22px; text-align: center; margin-bottom: 28px; }
-  .sg-hero-title { font-family: var(--display); font-size: clamp(26px, 6vw, 38px); color: #fff; letter-spacing: .5px; line-height: 1; text-shadow: 2px 2px 0 var(--ink); }
+  .sg-hero-title { font-family: var(--display); font-size: min(clamp(1.625rem, 6vw, 2.375rem), 7.8vw); color: #fff; letter-spacing: .5px; line-height: 1; text-shadow: 2px 2px 0 var(--ink); }
   .sg-hero-title span { color: var(--gold); }
-  .sg-hero-sub { margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); }
-  .sg-tabs { display: flex; gap: 10px; margin-bottom: 22px; }
-  .sg-tab { flex: 1; padding: 12px 10px; text-align: center; border-radius: 12px; border: 2px solid var(--ink); background: var(--card); font-family: var(--display); font-size: 14px; cursor: pointer; color: var(--ink-soft); box-shadow: 3px 3px 0 var(--ink); transition: transform .06s; user-select: none; }
+  .sg-hero-sub { margin-top: 10px; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .sg-hero-sub span { display: inline-block; padding: 4px 10px; border-radius: 8px; background: var(--ink); color: var(--gold-soft); }
+  .sg-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .sg-tab { flex: 1; padding: 12px 10px; text-align: center; border-radius: 12px; border: 2px solid var(--ink); background: var(--card); font-family: var(--display); font-size: 0.875rem; cursor: pointer; color: var(--ink-soft); box-shadow: 3px 3px 0 var(--ink); transition: transform .06s; user-select: none; }
   .sg-tab:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-  .sg-tab.active { color: var(--ink); }
+  .sg-tab.active { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
   .sg-tab-boot.active { background: var(--gold); }
   .sg-tab-vc.active { background: var(--vc-soft); }
   .sg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .sg-stat { background: var(--card); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); border-radius: 10px; padding: 9px 12px; }
-  .sg-stat-label { font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--ink-soft); }
-  .sg-stat-value { font-family: var(--mono); font-size: 17px; font-weight: 700; line-height: 1.3; }
-  .sg-rule { background: var(--gold-soft); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 12px; padding: 14px 16px; margin-bottom: 26px; font-size: 14px; line-height: 1.6; }
-  .sg-rule-title { font-family: var(--display); font-size: 13px; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .sg-stat-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--ink-soft); }
+  .sg-stat-value { font-family: var(--mono); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+  .sg-rule { background: var(--gold-soft); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 12px; padding: 14px 16px; margin-bottom: 26px; font-size: 0.875rem; line-height: 1.6; }
+  .sg-rule-title { font-family: var(--display); font-size: 0.8125rem; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
   .sg-strat { background: var(--card); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: 14px; padding: 18px 20px; margin-bottom: 24px; }
   .sg-strat-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
-  .sg-title { font-family: var(--display); font-size: 18px; letter-spacing: .3px; }
-  .sg-badge { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1.5px solid var(--ink); }
+  .sg-title { font-family: var(--display); font-size: 1.125rem; letter-spacing: .3px; }
+  .sg-badge { font-size: 0.6875rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1.5px solid var(--ink); }
   .badge-safe { background: var(--green-soft); color: var(--green); }
   .badge-risky { background: var(--bad-soft); color: var(--red-dark); }
   .badge-ceiling { background: var(--vc-soft); color: var(--vc); }
-  .sg-sub { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 16px; line-height: 1.55; }
+  .sg-sub { font-size: 0.84375rem; color: var(--ink-soft); margin-bottom: 16px; line-height: 1.55; }
   .sg-timeline { display: flex; flex-direction: column; }
   .sg-row { display: grid; grid-template-columns: 58px 16px 1fr; gap: 10px; align-items: stretch; }
-  .sg-week { font-size: 11px; font-weight: 700; color: var(--ink); font-family: var(--mono); white-space: nowrap; background: var(--broth); border: 1.5px solid var(--ink); border-radius: 8px; padding: 2px 0; text-align: center; height: fit-content; margin-top: 1px; }
+  .sg-week { font-size: 0.6875rem; font-weight: 700; color: var(--ink); font-family: var(--mono); white-space: nowrap; background: var(--broth); border: 1.5px solid var(--ink); border-radius: 8px; padding: 2px 0; text-align: center; height: fit-content; margin-top: 1px; }
   .sg-dot-col { display: flex; flex-direction: column; align-items: center; }
   .sg-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); flex-shrink: 0; margin-top: 5px; }
   .sg-line { width: 2px; flex: 1; background: #EFE4D4; margin: 3px 0; }
   .sg-row:last-child .sg-line { display: none; }
   .sg-step { padding-bottom: 18px; min-width: 0; }
-  .sg-step-action { font-size: 14.5px; font-weight: 800; line-height: 1.4; }
-  .sg-step-note { font-size: 13px; color: var(--ink-soft); line-height: 1.55; margin-top: 3px; }
+  .sg-step-action { font-size: 0.90625rem; font-weight: 800; line-height: 1.4; }
+  .sg-step-note { font-size: 0.8125rem; color: var(--ink-soft); line-height: 1.55; margin-top: 3px; }
   .sg-step-note b { color: var(--ink); font-weight: 700; }
-  .sg-energy { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; background: var(--broth); border: 1px solid #E5D5BE; border-radius: 6px; padding: 1px 7px; margin-top: 6px; color: var(--ink-soft); }
+  .sg-energy { display: inline-block; font-family: var(--mono); font-size: 0.6875rem; font-weight: 700; background: var(--broth); border: 1px solid #E5D5BE; border-radius: 6px; padding: 1px 7px; margin-top: 6px; color: var(--ink-soft); }
   .act-talk { color: var(--talk); }
   .act-build { color: var(--build); }
   .act-rest { color: var(--rest); }
@@ -526,24 +528,24 @@ export default function StrategyGuide() {
   .act-loop { color: var(--loop); }
   .act-pivot { color: var(--pivot); }
   .sg-key { margin-top: 4px; border-top: 2px dashed #EFE4D4; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .sg-key-item { font-size: 12px; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+  .sg-key-item { font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
   .sg-key-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); flex-shrink: 0; }
-  .sg-warn { background: var(--bad-soft); border: 2px solid var(--ink); border-radius: 10px; padding: 11px 14px; font-size: 13px; margin-top: 16px; line-height: 1.6; }
+  .sg-warn { background: var(--bad-soft); border: 2px solid var(--ink); border-radius: 10px; padding: 11px 14px; font-size: 0.8125rem; margin-top: 16px; line-height: 1.6; }
   .sg-warn b { color: var(--red-dark); }
   .sg-cheats { background: var(--card); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: 14px; padding: 16px 20px; }
-  .sg-cheats-title { font-family: var(--display); font-size: 14px; letter-spacing: .4px; text-transform: uppercase; margin-bottom: 10px; }
+  .sg-cheats-title { font-family: var(--display); font-size: 0.875rem; letter-spacing: .4px; text-transform: uppercase; margin-bottom: 10px; }
   .sg-cheats ul { margin: 0; padding-left: 20px; }
-  .sg-cheats li { font-size: 13.5px; margin-bottom: 7px; line-height: 1.55; }
+  .sg-cheats li { font-size: 0.84375rem; margin-bottom: 7px; line-height: 1.55; }
   .sg-cheats li:last-child { margin-bottom: 0; }
-  .sg-cheats b { font-family: var(--mono); font-size: 12.5px; background: var(--broth); border: 1px solid #E5D5BE; border-radius: 5px; padding: 1px 6px; font-weight: 700; }
-  .sg-section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ink-soft); margin: 26px 0 10px; }
-  .sg-grades-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 13px; }
-  .sg-grades-table th, .sg-grades-table td { border: 1.5px solid var(--ink); padding: 6px 10px; text-align: center; }
-  .sg-grades-table th { background: var(--broth); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; }
-  .sg-grades-table td:first-child { font-family: var(--display); font-size: 15px; }
+  .sg-cheats b { font-family: var(--mono); font-size: 0.78125rem; background: var(--broth); border: 1px solid #E5D5BE; border-radius: 5px; padding: 1px 6px; font-weight: 700; }
+  .sg-section-label { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ink-soft); margin: 26px 0 10px; }
+  .sg-grades-table { width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.8125rem; }
+  .sg-grades-table th, .sg-grades-table td { border: 1.5px solid var(--ink); padding: 6px; text-align: center; overflow-wrap: anywhere; }
+  .sg-grades-table th { background: var(--broth); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: .6px; }
   .sg-grades-table td { font-family: var(--mono); font-weight: 700; }
-  .sg-footer-cta { display: block; text-align: center; margin-top: 32px; background: var(--gold); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); border-radius: 14px; padding: 14px; font-family: var(--display); font-size: 16px; letter-spacing: .5px; text-decoration: none; }
-  .sg-footer-note { text-align: center; margin-top: 18px; padding-top: 14px; border-top: 1.5px solid #EFE4D4; font-size: 12px; color: var(--ink-soft); }
+  .sg-grades-table td:first-child { font-family: var(--display); font-size: 0.9375rem; font-weight: 400; }
+  .sg-footer-cta { display: block; text-align: center; margin-top: 32px; background: var(--gold); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); border-radius: 14px; padding: 14px; font-family: var(--display); font-size: 1rem; letter-spacing: .5px; text-decoration: none; }
+  .sg-footer-note { text-align: center; margin-top: 18px; padding-top: 14px; border-top: 1.5px solid #EFE4D4; font-size: 0.75rem; color: var(--ink-soft); }
   .sg-footer-note a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--ink); }
   @media (max-width: 480px) {
     .sg-row { grid-template-columns: 48px 14px 1fr; gap: 8px; }
@@ -554,29 +556,20 @@ export default function StrategyGuide() {
           <a href={GAME_HREF} className="sg-hero-title" style={{ display: 'inline-block', textDecoration: 'none' }}>
             RAMEN<span>PROFITABLE</span>
           </a>
-          <div className="sg-hero-sub">Strategy guide · spoilers ahead · you typed the cheat code</div>
+          <div className="sg-hero-sub">
+            <span>Strategy guide · spoilers ahead · you typed the cheat code</span>
+          </div>
         </div>
 
-        <div className="sg-wrap">
-          <h2
-            style={{
-              position: 'absolute',
-              width: 1,
-              height: 1,
-              overflow: 'hidden',
-              clipPath: 'inset(50%)',
-            }}
-          >
-            Ramen Profitable strategy guide for bootstrapped and VC modes
-          </h2>
+        <main className="sg-wrap">
+          <h1 className="sr-only">Ramen Profitable strategy guide for bootstrapped and VC modes</h1>
 
           <div className="sg-tabs">
             <button
               type="button"
               className={`sg-tab sg-tab-boot ${tab === 'boot' ? 'active' : ''}`}
               onClick={() => setTab('boot')}
-              role="tab"
-              aria-selected={tab === 'boot'}
+              aria-pressed={tab === 'boot'}
             >
               🌱 BOOTSTRAPPED
             </button>
@@ -584,8 +577,7 @@ export default function StrategyGuide() {
               type="button"
               className={`sg-tab sg-tab-vc ${tab === 'vc' ? 'active' : ''}`}
               onClick={() => setTab('vc')}
-              role="tab"
-              aria-selected={tab === 'vc'}
+              aria-pressed={tab === 'vc'}
             >
               💰 VC-BACKED
             </button>
@@ -639,7 +631,7 @@ export default function StrategyGuide() {
                     Refactor when debt ≥ <b>40</b> — high debt means weaker builds, extra churn, and 🍝 outages.
                   </>,
                   <>
-                    Don&apos;t panic at low MRR before week <b>20</b> — the curve is exponential.
+                    Don’t panic at low MRR before week <b>20</b> — the curve is exponential.
                   </>,
                   <>
                     After week 20 with 25+ paying users, an 🤝 acquisition offer can appear. Selling is a real ending —
@@ -657,7 +649,7 @@ export default function StrategyGuide() {
                     plan when cash is tight.
                   </>,
                   <>
-                    🐳 The whale&apos;s $1,500 costs <b>2 dead build weeks</b> — take it only when cash-desperate.
+                    🐳 The whale’s $1,500 costs <b>2 dead build weeks</b> — take it only when cash-desperate.
                   </>,
                   <>
                     🤖 Platform price hike: migrate (2 dead weeks). Absorbing +$100/wk forever is a <b>27%</b> burn
@@ -695,9 +687,9 @@ export default function StrategyGuide() {
 
               <div className="sg-rule">
                 <div className="sg-rule-title">💰 Same game, 4× the stakes</div>
-                The goal is 4× bigger but the deadline is fixed — so the 2-week ship drumbeat isn&apos;t just optimal
-                here, it&apos;s <b>mandatory</b>. The classic &quot;build big, launch big&quot; 4-week rhythm reaches
-                roughly $5–6k MRR by week 60 and loses.
+                The goal is 4× bigger but the deadline is fixed — so the 2-week ship drumbeat isn’t just optimal here,
+                it’s <b>mandatory</b>. The classic “build big, launch big” 4-week rhythm reaches roughly $5–6k MRR by
+                week 60 and loses.
               </div>
 
               {VC_STRATS.map((strat) => (
@@ -709,7 +701,7 @@ export default function StrategyGuide() {
                 title="💰 VC rules of thumb"
                 items={[
                   <>
-                    Ship every <b>2 weeks</b> — the 4-week &quot;build big&quot; rhythm loses 4 runs out of 5.
+                    Ship every <b>2 weeks</b> — the 4-week “build big” rhythm loses 4 runs out of 5.
                   </>,
                   <>
                     <b>Never freelance.</b> A gig is a net-zero week against $1,150 burn.
@@ -751,7 +743,7 @@ export default function StrategyGuide() {
           <div className="sg-section-label">Chasing the S</div>
           <div className="sg-cheats">
             <div className="sg-cheats-title">🏅 Grades &amp; trophies</div>
-            <p style={{ fontSize: 13.5, lineHeight: 1.6, margin: '0 0 4px' }}>
+            <p style={{ fontSize: '0.84375rem', lineHeight: 1.6, margin: '0 0 4px' }}>
               Every win gets a letter grade based on the week you finish, calibrated against thousands of optimal-play
               simulations. Only ~1 in 10 perfectly-played runs earns the S — it takes an early launch, zero idle weeks,
               and dice that like you.
@@ -806,7 +798,7 @@ export default function StrategyGuide() {
                 ⚙️ <b>The Machine</b> (20 ships in one run) — the drumbeat earns this on its own by around week 50.
               </li>
               <li>
-                🦄 <b>Lottery Winner</b> can&apos;t be farmed, only received.
+                🦄 <b>Lottery Winner</b> can’t be farmed, only received.
               </li>
               <li>…plus five more to find on your own. The shelf has room.</li>
             </ul>
@@ -820,7 +812,7 @@ export default function StrategyGuide() {
             <br />
             Also by Alex: <a href={SAY42_URL}>Say42</a>, post on social media every day, even when your week gets busy.
           </div>
-        </div>
+        </main>
       </div>
     </div>
   )
